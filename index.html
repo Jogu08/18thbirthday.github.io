@@ -108,26 +108,23 @@
 
   <!-- Ansicht 1: Nachricht vom NFC-Tag lesen -->
   <div id="view-message" class="card hidden">
-    <div class="badge">🥂 18. Geburtstag</div>
+    <div class="badge">THE 18th CHAPTER</div>
     <h1>Nachricht für dich</h1>
-    <p class="sub">Gespeichert auf diesem NFC-Chip</p>
+    <p class="sub">Weil ich dich lieb habe, möchte ich dir sagen:</p>
     <div class="message-box">
       <span id="msg"></span>
       <span id="msg-author" class="author"></span>
-    </div>
-    <button class="secondary" onclick="showEditor()">Neue Nachricht für einen Tag erstellen</button>
-  </div>
 
   <!-- Ansicht 2: Generator für Gäste -->
   <div id="view-editor" class="card hidden">
     <div class="badge">VIP Eintrag zum 18. Geburtstag</div>
     <h1>Digitales Gästebuch</h1>
-    <p class="sub">Hinterlasse eine Nachricht für die Ewigkeit auf deinem NFC-Chip!</p>
+    <p class="sub">Hinterlasse eine Nachricht für die Ewigkeit für mich auf deinem NFC-Chip!</p>
     <input type="text" id="name" placeholder="Dein Name">
-    <textarea id="input" placeholder="Dein kleiner persönlicher Brief für Jessica zum 18. Geburtstag..."></textarea>
+    <textarea id="input" placeholder="Dein kleiner persönlicher Brief für Jessica zu ihrem 18. Geburtstag..."></textarea>
     <div id="counter" class="counter">0 / 490 Bytes (NTAG215)</div>
     <button id="copy-btn" onclick="copyLink()">Link für NFC-Tag kopieren</button>
-    <p class="hint">So machst du den NFC-Tag bereit zum Lesen: Link kopieren → App <strong>NFC Tools</strong> öffnen → <em>Schreiben → Datensatz hinzufügen → URL / URI</em> → Link einfügen → Eingabe bestätigen → <em>Schreiben → deinen NFC-Tag scannen</p>
+    <p class="hint">So machst du den NFC-Tag bereit zum Lesen: Link kopieren → App <strong>NFC Tools</strong> öffnen → <em>Schreiben → Datensatz hinzufügen → URL / URI</em> → Link einfügen → Eingabe bestätigen → <em>Schreiben</em> → deinen NFC-Tag scannen</p>
   </div>
 
   <script>
@@ -163,6 +160,7 @@
       const name = nameInput.value.trim();
       const text = textInput.value.trim();
       const payload = name ? `${name}||${text}` : text;
+      const cleanBase = baseUrl.replace(/^https?:\/\//, '');
       return baseUrl + '#' + encodeURIComponent(payload);
     }
 
