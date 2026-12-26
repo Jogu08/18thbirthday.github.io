@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFC Nachricht</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 2rem; max-width: 600px; margin: auto; line-height: 1.6; }
+    #msg { font-size: 1.3rem; white-space: pre-wrap; background: #f4f4f5; padding: 1.5rem; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <div id="msg">Nachricht wird geladen...</div>
+  <script>
+    const raw = window.location.hash.substring(1);
+    document.getElementById('msg').textContent = raw 
+      ? decodeURIComponent(raw.replace(/\+/g, ' ')) 
+      : 'Keine Nachricht im Link gefunden.';
+  </script>
+</body>
+</html>
